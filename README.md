@@ -4,7 +4,7 @@ Backports content from the *Monster Hunter Wilds: Ascendance* beta client to the
 
 ## Install
 
-Download the final release [here](https://github.com/LumineBot/Ascendance/releases/latest). 
+Download the latest release [here](https://github.com/cerroverb/Ascendance-Backport/releases/latest). 
 
 ## License
 

@@ -20,10 +20,10 @@
   natives/STM/Art/106/mesh/props/gm507/gm507_000/11_gm507_000_01.mesh.241111606
   natives/STM/Art/106/mesh/props/gm507/gm507_000/11_gm507_000_02.mesh.241111606
   natives/STM/Art/106/mesh/stage/st105/11_emitflower_00.mdf2.45
-  natives/STM/Art/Library/MaterialLibrary/Textures/Capcom/Surface/02_Detail/CC_Detail_CreatureSkin_01/Detail_CreatureSkin_01_ALBD.tex.241106027
-  natives/STM/Art/Library/MaterialLibrary/Textures/Capcom/Surface/02_Detail/CC_Detail_CreatureSkin_01/Detail_CreatureSkin_01_NRRH.tex.241106027
-  natives/STM/Art/Library/MaterialLibrary/Textures/Megascans/Surface/02_Detail/rock_jagged_rmtlkfp0/MS_rmtlkfp_ALBD.tex.241106027
-  natives/STM/Art/Library/MaterialLibrary/Textures/Megascans/Surface/02_Detail/rock_jagged_rmtlkfp0/MS_rmtlkfp_NRRH.tex.241106027
+  natives/STM/Art/library/MaterialLibrary/Textures/Capcom/Surface/02_Detail/CC_Detail_CreatureSkin_01/Detail_CreatureSkin_01_ALBD.tex.241106027
+  natives/STM/Art/library/MaterialLibrary/Textures/Capcom/Surface/02_Detail/CC_Detail_CreatureSkin_01/Detail_CreatureSkin_01_NRRH.tex.241106027
+  natives/STM/Art/library/MaterialLibrary/Textures/Megascans/Surface/02_Detail/rock_jagged_rmtlkfp0/MS_rmtlkfp_ALBD.tex.241106027
+  natives/STM/Art/library/MaterialLibrary/Textures/Megascans/Surface/02_Detail/rock_jagged_rmtlkfp0/MS_rmtlkfp_NRRH.tex.241106027
   natives/STM/Art/Model/Character/ch00/607/0000/ch00_607_0000.mdf2.45
   natives/STM/Art/Model/Character/ch00/607/0000/ch00_607_0000.mesh.241111606
   natives/STM/Art/Model/Character/ch00/607/0000/fc607_0000_jc.jcns.102
