@@ -36,6 +36,7 @@ local API = core.api {
 local f
 local xx = core.enum("app.characteredit.Definition.PHYSIQUE_STYLE", "XX")
 local slinger = core.enum("app.ArmorDef.ARMOR_PARTS", "SLINGER")
+local helm = core.enum("app.ArmorDef.ARMOR_PARTS", "HELM")
 local arms = core.enum("app.ArmorDef.ARMOR_PARTS", "ARM")
 local count = core.enum("app.ArmorDef.ARMOR_PARTS", "MAX")
 local high = core.enum("app.ItemDef.RARE", "RARE4")
@@ -328,6 +329,12 @@ local function change(args)
     end
 end
 
+local function visual_param(row, context)
+    local package = armor(row, context:get_field("_PhysiqueStyle") == xx)
+    local param = package and package:call(API.visual)
+    return param and (param:call(API.base) or param)
+end
+
 local function visual(args, state, live, value)
     if not f.active() or not (f.preview or core.cfg.fashion) then
         return
@@ -366,12 +373,34 @@ local function visual(args, state, live, value)
         -- mcHunterArmorControl.getIsLowArmor, beta 0x7a2666b
         state.result = sdk.to_ptr(row.rare < high and 1 or 0)
     else
-        local package = armor(row, context:get_field("_PhysiqueStyle") == xx)
-        local param = package and package:call(API.visual)
+        local param = visual_param(row, context)
         if param then
-            param = param:call(API.base) or param
             state.result = sdk.to_ptr(param:get_address())
         end
+    end
+end
+
+local function helmet_fit(args)
+    if not f.active() or not core.cfg.fashion then
+        return
+    end
+
+    local hunter = sdk.to_managed_object(args[2]):get_field("_HunterCharacter")
+    if not hunter or not core.same(hunter, f.hunter()) then
+        return
+    end
+
+    local controller = f.controller(hunter)
+    local context = controller and controller:get_field("_Context")
+    local row = worn("hunter", displayed("hunter"), helm)
+    if not row or not context or context:get_field("FullBodyArmorType") == full_body then
+        return
+    end
+
+    -- The live helmet is set up with the worn helmet's param, which keeps that helmet's hair and head scale.
+    local param = visual_param(row, context)
+    if param then
+        args[3] = sdk.to_ptr(param:get_address())
     end
 end
 
@@ -469,6 +498,7 @@ return function(fashion)
         end
     end)
 
+    f.hook({ "app.HairAdjustController", "setup(app.user_data.PlayerArmorVisualParam)" }, helmet_fit)
     f.hook({ "app.mcHunterArmorControl", "getArmorVisualParam(app.ArmorDef.ARMOR_PARTS)" }, property(true), after_visual)
     f.hook({ "app.mcHunterArmorControl", "getArmorColorType(app.ArmorDef.ARMOR_PARTS)" }, property(true, "color"), after_visual)
     f.hook({ "app.mcHunterArmorControl", "getIsLowArmor(app.ArmorDef.ARMOR_PARTS)" }, property(true, "low"), after_visual)
